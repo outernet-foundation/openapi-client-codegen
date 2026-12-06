@@ -11,6 +11,7 @@ from typing import TYPE_CHECKING
 from bashrun.bash import bash
 
 from .npm import generate_npm_lockfile, write_npm_package_metadata
+from .python_typing import type_api_exception_fields
 from .resources import CONFIGS_DIR, IGNORE_FILE, OPENAPI_GENERATOR_CLI_VERSION, TYPESCRIPT_VERSION
 from .unity import write_unity_package_metadata
 
@@ -104,6 +105,8 @@ def generate_client(
                 typescript_pin=TYPESCRIPT_VERSION,
             )
             generate_npm_lockfile(temporary_directory)
+        elif generator == "python":
+            type_api_exception_fields(temporary_directory / names.underscored)
 
         print(f"Syncing to {output_dir}...")
 
